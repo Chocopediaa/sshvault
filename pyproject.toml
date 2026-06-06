@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sshvault"
+version = "1.0.0"
+description = "Secure SSH credential manager"
+requires-python = ">=3.9"
+dependencies = [
+    "click>=8.0",
+    "rich>=13.0",
+    "cryptography>=41.0",
+]
+
+[project.scripts]
+sshvault = "sshvault.cli:cli"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["sshvault*"]
